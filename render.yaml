@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: airtype
+    runtime: static
+    buildCommand: mkdir -p public && cp index.html public/index.html && cp -r css js public/
+    staticPublishPath: ./public
+    headers:
+      - path: /*
+        name: Cache-Control
+        value: public, max-age=0, must-revalidate

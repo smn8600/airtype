@@ -1,0 +1,9 @@
+{
+  "name": "airtype",
+  "private": true,
+  "description": "Send ASCII text over sound between two computers.",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test/modem.test.js"
+  }
+}

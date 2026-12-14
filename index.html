@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101410">
+  <title>Airtype — ASCII over sound</title>
+  <meta name="description" content="Type on one computer and read it on another through the speakers and a microphone.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23101410'/%3E%3Cpath d='M5 21c2.2-7 4.2-7 6.4 0s4.2 7 6.4 0 4.2-7 6.4 0' fill='none' stroke='%233ee0c5' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <p class="eyebrow">Acoustic modem</p>
+        <h1>Airtype</h1>
+      </div>
+      <p class="lede">Type on this computer. Each letter becomes a short tone and plays through the speakers. Another computer on this same page, close enough to hear it, reads those letters from its microphone.</p>
+    </header>
+    <p class="status-line"><span id="selftest">Checking the modem…</span></p>
+
+    <div class="grid">
+      <section class="panel send" aria-labelledby="send-title">
+        <div class="panel-head">
+          <h2 id="send-title"><span class="lamp" id="tx-lamp"></span><span id="tx-state">Idle</span></h2>
+          <span class="who">Speakers</span>
+        </div>
+        <label class="sr" for="tx">Message to send</label>
+        <textarea id="tx" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" placeholder="Click here and type."></textarea>
+        <canvas id="tx-wave" width="640" height="96" data-tone="send" aria-hidden="true"></canvas>
+        <div class="meta">
+          <span id="queue">Queue empty</span>
+          <button type="button" id="clear-tx">Clear</button>
+        </div>
+        <div class="controls">
+          <label class="slider">Volume
+            <input id="volume" type="range" min="0" max="1" step="0.01" value="0.75">
+          </label>
+        </div>
+      </section>
+
+      <section class="panel hear" aria-labelledby="hear-title">
+        <div class="panel-head">
+          <h2 id="hear-title"><span class="lamp" id="rx-lamp"></span><span id="rx-state">Microphone off</span></h2>
+          <span class="who">Microphone</span>
+        </div>
+        <label class="sr" for="rx">Received message</label>
+        <textarea id="rx" readonly placeholder="Received letters show up here."></textarea>
+        <canvas id="rx-wave" width="640" height="96" data-tone="hear" aria-hidden="true"></canvas>
+        <div class="meta">
+          <span id="drops"></span>
+          <button type="button" id="clear-rx">Clear</button>
+        </div>
+        <div class="controls">
+          <button type="button" class="primary" id="listen" aria-pressed="false">Listen</button>
+          <div class="meter" aria-hidden="true"><span id="signal"></span></div>
+        </div>
+        <div class="seg" role="radiogroup" aria-label="Receive source">
+          <button type="button" role="radio" data-mode="mic" aria-checked="true">Microphone</button>
+          <button type="button" role="radio" data-mode="local" aria-checked="false">This computer</button>
+        </div>
+        <p class="hint" id="mode-hint">Decoding the microphone. Turn speakers up on the other computer and type there.</p>
+        <p class="warn" id="warn" hidden>Lower the sender volume — the microphone is clipping.</p>
+      </section>
+    </div>
+
+    <ol class="steps">
+      <li>Open this page on both computers.</li>
+      <li>On the listener, press <strong>Listen</strong> and allow the microphone.</li>
+      <li>On the sender, click the left box, turn the speakers up, and type.</li>
+    </ol>
+    <p class="fine" id="proto"></p>
+  </div>
+  <script src="js/modem.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
